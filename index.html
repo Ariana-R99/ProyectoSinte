@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Proyecto de síntesis</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR PRINCIPAL -->
+    <nav class="main-navbar">
+
+        <div class="navbar-brand">
+            Mi sintetizador
+        </div>
+
+        <div class="navbar-tabs">
+
+            <button
+                class="navbar-button active"
+                data-target="pianoView">
+                Piano
+            </button>
+
+            <button
+                class="navbar-button"
+                data-target="synthView">
+                Sintetizador
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- PRIMERA PESTAÑA: PIANO -->
+        <section
+            id="pianoView"
+            class="module-view active">
+
+            <iframe
+                id="pianoFrame"
+                src="interfacePiano/interfacePiano.html"
+                title="Piano">
+            </iframe>
+
+        </section>
+
+
+        <!-- SEGUNDA PESTAÑA: SINTETIZADOR -->
+        <section
+            id="synthView"
+            class="module-view"
+            hidden>
+
+            <iframe
+                id="synthFrame"
+                src="sinteAditivo/sinteAditivo.html"
+                title="Sintetizador aditivo">
+            </iframe>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

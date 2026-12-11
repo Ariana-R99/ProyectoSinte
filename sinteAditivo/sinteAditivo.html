@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sintetizador aditivo</title>
+    <link rel="stylesheet" href="sinteAditivo.css">
+    <script src="sinteAditivo.js" defer></script>
+</head>
+
+<body>
+
+<div class="synth-container">
+
+    <header class="synth-header">
+        <div>
+            <h1>Sintetizador aditivo</h1>
+            <p>Motor de síntesis en tiempo real</p>
+        </div>
+        <button id="audioStart" class="primary-button">
+            Activar audio
+        </button>
+    </header>
+
+    <section class="synth-section">
+        <h2>Osciladores armónicos</h2>
+
+        <div class="control-grid">
+
+            <div class="control">
+                <label for="harmonics">Número de armónicos</label>
+                <input type="range" id="harmonics"
+                       min="1" max="32" value="8">
+                <output id="harmonicsValue">8</output>
+            </div>
+
+            <div class="control">
+                <label for="harmonicFalloff">Caída armónica</label>
+                <input type="range" id="harmonicFalloff"
+                       min="0" max="3" step="0.1" value="1">
+                <output id="harmonicFalloffValue">1</output>
+            </div>
+
+            <div class="control">
+                <label for="waveform">Forma de onda</label>
+                <select id="waveform">
+                    <option value="sine">Senoidal</option>
+                    <option value="triangle">Triangular</option>
+                    <option value="square">Cuadrada</option>
+                    <option value="sawtooth">Diente de sierra</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="detune">Desafinación (cents)</label>
+                <input type="range" id="detune"
+                       min="-50" max="50" value="0">
+                <output id="detuneValue">0</output>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="synth-section">
+        <h2>Envolvente ADSR</h2>
+
+        <div class="control-grid">
+
+            <div class="control">
+                <label for="attack">Attack</label>
+                <input type="range" id="attack"
+                       min="0.001" max="5" step="0.01" value="0.05">
+                <output id="attackValue">0.05 s</output>
+            </div>
+
+            <div class="control">
+                <label for="decay">Decay</label>
+                <input type="range" id="decay"
+                       min="0.01" max="5" step="0.01" value="0.3">
+                <output id="decayValue">0.30 s</output>
+            </div>
+
+            <div class="control">
+                <label for="sustain">Sustain</label>
+                <input type="range" id="sustain"
+                       min="0" max="1" step="0.01" value="0.7">
+                <output id="sustainValue">0.70</output>
+            </div>
+
+            <div class="control">
+                <label for="release">Release</label>
+                <input type="range" id="release"
+                       min="0.01" max="8" step="0.01" value="0.5">
+                <output id="releaseValue">0.50 s</output>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="synth-section">
+        <h2>LFO 1</h2>
+
+        <div class="lfo-header">
+            <label>
+                <input type="checkbox" id="lfo1Enabled" checked>
+                Activar LFO 1
+            </label>
+        </div>
+
+        <div class="control-grid">
+
+            <div class="control">
+                <label for="lfo1Wave">Forma de onda</label>
+                <select id="lfo1Wave">
+                    <option value="sine">Senoidal</option>
+                    <option value="triangle">Triangular</option>
+                    <option value="square">Cuadrada</option>
+                    <option value="sawtooth">Diente de sierra</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="lfo1Rate">Frecuencia (Hz)</label>
+                <input type="range" id="lfo1Rate"
+                       min="0.05" max="20" step="0.05" value="5">
+                <output id="lfo1RateValue">5 Hz</output>
+            </div>
+
+            <div class="control">
+                <label for="lfo1Depth">Profundidad</label>
+                <input type="range" id="lfo1Depth"
+                       min="0" max="1" step="0.01" value="0.3">
+                <output id="lfo1DepthValue">0.30</output>
+            </div>
+
+            <div class="control">
+                <label for="lfo1Target">Destino</label>
+                <select id="lfo1Target">
+                    <option value="pitch">Afinación</option>
+                    <option value="amplitude">Amplitud</option>
+                    <option value="pan">Panorama estéreo</option>
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="synth-section">
+        <h2>LFO 2</h2>
+
+        <div class="lfo-header">
+            <label>
+                <input type="checkbox" id="lfo2Enabled">
+                Activar LFO 2
+            </label>
+        </div>
+
+        <div class="control-grid">
+
+            <div class="control">
+                <label for="lfo2Wave">Forma de onda</label>
+                <select id="lfo2Wave">
+                    <option value="sine">Senoidal</option>
+                    <option value="triangle">Triangular</option>
+                    <option value="square">Cuadrada</option>
+                    <option value="sawtooth">Diente de sierra</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="lfo2Rate">Frecuencia (Hz)</label>
+                <input type="range" id="lfo2Rate"
+                       min="0.05" max="20" step="0.05" value="2">
+                <output id="lfo2RateValue">2 Hz</output>
+            </div>
+
+            <div class="control">
+                <label for="lfo2Depth">Profundidad</label>
+                <input type="range" id="lfo2Depth"
+                       min="0" max="1" step="0.01" value="0.3">
+                <output id="lfo2DepthValue">0.30</output>
+            </div>
+
+            <div class="control">
+                <label for="lfo2Target">Destino</label>
+                <select id="lfo2Target">
+                    <option value="pitch">Afinación</option>
+                    <option value="amplitude">Amplitud</option>
+                    <option value="pan">Panorama estéreo</option>
+                </select>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="synth-section">
+        <h2>Salida de audio</h2>
+
+        <div class="control">
+            <label for="masterVolume">Volumen general</label>
+            <input type="range" id="masterVolume"
+                   min="0" max="1" step="0.01" value="0.5">
+            <output id="masterVolumeValue">0.50</output>
+        </div>
+
+        <p id="audioStatus" class="audio-status">
+            Audio pendiente de activación
+        </p>
+    </section>
+
+</div>
+
+</body>
+</html>

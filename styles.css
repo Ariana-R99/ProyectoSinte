@@ -1,0 +1,125 @@
+
+/* =====================================
+   ESTILOS GENERALES DE LA APLICACIÓN
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #E3F2FD;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =====================================
+   NAVBAR PRINCIPAL
+===================================== */
+
+.main-navbar {
+    width: 100%;
+    min-height: 65px;
+    background: #141414;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+}
+
+.navbar-brand {
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.navbar-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.navbar-button {
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #333;
+    color: #ccc;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.navbar-button:hover {
+    background: #444;
+    color: white;
+}
+
+.navbar-button.active {
+    background: #287dd8;
+    color: white;
+}
+
+
+/* =====================================
+   CONTENEDOR DE LOS MÓDULOS
+===================================== */
+
+.main-content {
+    width: 100%;
+    min-height: calc(100vh - 65px);
+}
+
+.module-view {
+    width: 100%;
+    min-height: calc(100vh - 65px);
+}
+
+.module-view[hidden] {
+    display: none;
+}
+
+.module-view iframe {
+    display: block;
+
+    width: 100%;
+    height: calc(100vh - 65px);
+
+    border: none;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .main-navbar {
+        padding: 12px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navbar-tabs {
+        width: 100%;
+    }
+
+    .navbar-button {
+        flex: 1;
+        padding: 11px;
+    }
+
+    .module-view iframe {
+        height: calc(100vh - 105px);
+    }
+
+}
